@@ -8,8 +8,8 @@ workflows:
         distribution_type: app_store
         bundle_identifier: $BUNDLE_ID
       vars:
-        XCODE_WORKSPACE: "App.xcworkspace"
-        XCODE_SCHEME: "App"
+        XCODE_PROJECT: "TestMovix.xcodeproj"
+        XCODE_SCHEME: "TestMovix"
     scripts:
       - name: Set up code signing
         script: |
@@ -19,9 +19,12 @@ workflows:
           xcode-project use-profiles
       - name: Build IPA
         script: |
-          xcode-project build-ipa             --workspace "$XCODE_WORKSPACE"             --scheme "$XCODE_SCHEME"
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
     publishing:
       email:
         recipients:
