@@ -27,5 +27,5 @@ workflows:
         recipients:
           - kevin.monin72@gmail.com
         notify:
-          success: true
-          failure: true
+          success: false
+          failure: false
