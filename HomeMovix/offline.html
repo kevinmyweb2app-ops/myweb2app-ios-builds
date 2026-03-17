@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Offline - Home - Movix</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 2rem;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            overflow: hidden;
+        }
+        .bg-glow {
+            position: fixed;
+            width: 300px; height: 300px;
+            background: #8B5CF6;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-50%,-50%) scale(1.2)} }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+        .container { position: relative; z-index: 1; max-width: 340px; animation: fadeIn 0.6s ease-out; }
+        .icon-container {
+            width: 100px; height: 100px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 28px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 2rem;
+            animation: float 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .icon { font-size: 44px; }
+        .app-name {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #8B5CF6;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+        p { color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2.5rem; }
+        button {
+            background: #8B5CF6;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 32px #8B5CF640;
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:active { transform: scale(0.96); opacity: 0.9; }
+        .hint { margin-top: 2rem; font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <div class="container">
+        <div class="app-name">Home - Movix</div>
+        <div class="icon-container">
+            <div class="icon">&#x1F4E1;</div>
+        </div>
+        <h1>You're offline</h1>
+        <p>No internet connection detected.<br>Check your WiFi or mobile data.</p>
+        <button onclick="location.reload()">Retry</button>
+        <p class="hint">The page will reload automatically<br>when connectivity is restored.</p>
+    </div>
+    <script>
+        setInterval(function() {
+            fetch('https://movix.rodeo/?redirect', {method:'HEAD',mode:'no-cors'}).then(function(){
+                location.reload();
+            }).catch(function(){});
+        }, 5000);
+    </script>
+</body>
+</html>
